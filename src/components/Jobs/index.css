@@ -1,0 +1,121 @@
+.jobs-main-box {
+  min-height: 89vh;
+  background-color: black;
+  display: flex;
+  padding: 24px;
+}
+.jobs-profile-filters-content-box {
+  width: 25%;
+  flex-shrink: 0;
+  padding: 14px;
+}
+
+.jobs-profile-box {
+  background-image: url('https://assets.ccbp.in/frontend/react-js/profile-bg.png');
+  background-size: cover;
+  padding: 14px;
+  height: 210px;
+  border-radius: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.jobs-profile-loader {
+  display: flex;
+  justify-content: center;
+  /* align-items: center; */
+}
+.retry-button {
+  width: 90px;
+  height: 34px;
+  border: none;
+  border-radius: 4px;
+  background-color: #4f46e5;
+}
+.jobs-profile-details-box {
+}
+.jobs-profile-image {
+  width: 54px;
+}
+.jobs-profile-details-heading {
+  color: #6366f1;
+}
+.jobs-profile-details-text {
+  color: #2c364c;
+}
+.hr {
+  width: 100%;
+  height: 2px;
+  border-radius: 8px;
+  color: #cbd5e1;
+  margin-top: 24px;
+  margin-bottom: 24px;
+}
+.jobs-profile-employment-filter-box {
+}
+.jobs-profile-filters-box {
+  display: flex;
+  align-items: center;
+  margin-top: 6px;
+}
+.employment-filter-label {
+  margin-left: 6px;
+  font-size: 14px;
+}
+.salary-filter-radio {
+  margin-bottom: 4px;
+}
+
+.jobs-content-box {
+  width: 75%;
+  flex-shrink: 0;
+  padding: 14px;
+}
+.jobs-search-box {
+  width: 50%;
+  border: 1px #cbd5e1 solid;
+  border-radius: 4px;
+  display: flex;
+}
+.jobs-search-input-field {
+  height: 34px;
+  width: 85%;
+  outline: none;
+  background-color: black;
+  padding-left: 14px;
+  padding-right: 14px;
+  font-weight: 600;
+}
+.jobs-search-icon-button {
+  height: 34px;
+  width: 15%;
+  background-color: #272727;
+  border-bottom-right-radius: 4px;
+  border-top-right-radius: 4px;
+  border: none;
+  cursor: pointer;
+}
+.jobs-search-icon-size {
+  width: 20px;
+  height: 20px;
+}
+.jobs-list-ul-box {
+  /* padding-left: 24px; */
+  list-style-type: none;
+}
+.jobs-second-box {
+  /* flex-grow: 1; */
+}
+.flex-column-center {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.failure-view-image {
+  width: 70%;
+}
+.text-center {
+  text-align: center;
+}

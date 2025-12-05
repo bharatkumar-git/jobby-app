@@ -1,0 +1,38 @@
+.header-nav-box {
+  background-color: #202020;
+  padding: 14px;
+  /* height: 10vh; */
+}
+.header-content-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-left: 24px;
+  margin-right: 24px;
+}
+.header-website-logo-image {
+  width: 120px;
+}
+.header-ul-box {
+  list-style-type: none;
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+.header-logout-button {
+  background-color: #4f46e5;
+  border: none;
+  width: 120px;
+  height: 30px;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 12px;
+}
+.header-link-text {
+  text-decoration: none;
+  font-weight: 600;
+}
+.header-li-box {
+  margin-right: 14px;
+}

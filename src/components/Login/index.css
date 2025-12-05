@@ -1,0 +1,86 @@
+* {
+  color: white;
+  font-family: 'Roboto';
+}
+.loginPage-main-box {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: black;
+}
+.loginPage-second-box {
+  border-radius: 14px;
+  background-color: #202020;
+  padding: 44px;
+  width: 60%;
+  max-width: 400px;
+  height: 60%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+@media screen and (max-width: 767px) {
+  .loginPage-second-box {
+    width: 60%;
+    padding: 14px;
+  }
+}
+
+.loginPage-logo-image {
+  width: 120px;
+  align-self: center;
+  margin-bottom: 24px;
+}
+
+@media screen and (max-width: 767px) {
+  .loginPage-logo-image {
+    width: 80px;
+  }
+}
+
+.loginPage-form-box {
+  flex-shrink: 0;
+  width: 100%;
+}
+.loginPage-input-label-box {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  margin-top: 24px;
+}
+.loginPage-input {
+  height: 40px;
+  width: 100%;
+  border: 1px #cbd5e1 solid;
+  border-radius: 8px;
+  padding-left: 8px;
+  margin-top: 8px;
+  color: #272727;
+  font-weight: 600;
+  outline: none;
+}
+.loginPage-login-button {
+  border: none;
+  border-radius: 8px;
+  background-color: #6366f1;
+  cursor: pointer;
+  height: 40px;
+  width: 100%;
+  margin-top: 44px;
+  font-weight: 600;
+}
+.loginPage-error-msg {
+  color: #ff0b37;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+.loginPage-label {
+  font-size: 12px;
+  padding-left: 4px;
+  font-weight: 600;
+}
