@@ -46,12 +46,22 @@ const salaryRangesList = [
   },
 ]
 
+const locationsList = [
+  {locationId: 'HYDERABAD', label: 'Hyderabad'},
+  {locationId: 'BANGALORE', label: 'Bangalore'},
+  {locationId: 'CHENNAI', label: 'Chennai'},
+  {locationId: 'DELHI', label: 'Delhi'},
+  {locationId: 'MUMBAI', label: 'Mumbai'},
+]
+
 const apiResultConstants = {
   success: 'success',
   failure: 'failure',
   pending: 'loading',
   initial: 'initial',
 }
+
+let selectedLocationsList = []
 class Jobs extends Component {
   state = {
     profileApiStatus: apiResultConstants.initial,
@@ -61,6 +71,7 @@ class Jobs extends Component {
     radioInput: '',
     searchInput: '',
     jobsList: [],
+    filteredJobsList: [],
   }
 
   componentDidMount() {
@@ -73,7 +84,7 @@ class Jobs extends Component {
     const {radioInput, searchInput, checkBoxFilters} = this.state
     const checkboxInput = checkBoxFilters.join()
     const jwtToken = Cookies.get('jwt_token')
-    const apiUrl = `https://apis.ccbp.in/jobs?employment_type=${checkboxInput}&minimum_package=${radioInput}&search=${searchInput}`
+    const apiUrl = `https://apis.ccbp.in/jobs?employment_type=${checkboxInput}&minimum_package=${radioInput}&&search=${searchInput}`
     const options = {
       method: 'GET',
       headers: {
@@ -97,6 +108,7 @@ class Jobs extends Component {
       this.setState({
         jobsApiStatus: apiResultConstants.success,
         jobsList: reqData,
+        filteredJobsList: reqData,
       })
     } else {
       this.setState({jobsApiStatus: apiResultConstants.failure})
@@ -209,13 +221,13 @@ class Jobs extends Component {
   )
 
   returnJobsSuccessApiView = () => {
-    const {jobsList} = this.state
-    if (jobsList.length === 0) {
+    const {filteredJobsList} = this.state
+    if (filteredJobsList.length === 0) {
       return this.renderNoJobsView()
     }
     return (
       <ul className="jobs-list-ul-box">
-        {jobsList.map(item => (
+        {filteredJobsList.map(item => (
           <JobItem key={item.id} detailsObj={item} />
         ))}
       </ul>
@@ -248,12 +260,31 @@ class Jobs extends Component {
     this.setState({radioInput: id}, this.getJobsList)
   }
 
+  locationsCheckBoxFilterHandler = locationId => {
+    const {jobsList} = this.state
+    const filteredLocationsList = selectedLocationsList.includes(locationId)
+      ? selectedLocationsList.filter(item => item !== locationId)
+      : [...selectedLocationsList, locationId]
+    selectedLocationsList = filteredLocationsList
+
+    if (selectedLocationsList.length === 0) {
+      this.setState({filteredJobsList: jobsList})
+    } else {
+      this.setState({
+        filteredJobsList: jobsList.filter(item =>
+          selectedLocationsList.includes(item.location.toUpperCase()),
+        ),
+      })
+    }
+  }
+
   jobsSearchInputHandler = event => {
     this.setState({searchInput: event.target.value})
   }
 
   render() {
-    const {searchInput} = this.state
+    const {searchInput, filteredJobsList} = this.state
+    console.log(filteredJobsList)
     return (
       <>
         <Header />
@@ -306,6 +337,29 @@ class Jobs extends Component {
                   <label
                     className="employment-filter-label"
                     htmlFor={item.salaryRangeId}
+                  >
+                    {item.label}
+                  </label>
+                </div>
+              ))}
+            </div>
+
+            <hr className="hr" />
+
+            <div className="jobs-profile-employment-filter-box">
+              <h4>Locations</h4>
+              {locationsList.map(item => (
+                <div className="jobs-profile-filters-box" key={item.locationId}>
+                  <input
+                    onChange={() =>
+                      this.locationsCheckBoxFilterHandler(item.locationId)
+                    }
+                    id={item.locationId}
+                    type="checkbox"
+                  />
+                  <label
+                    className="employment-filter-label"
+                    htmlFor={item.locationId}
                   >
                     {item.label}
                   </label>

@@ -8,6 +8,10 @@
   width: 25%;
   flex-shrink: 0;
   padding: 14px;
+  position: sticky;
+  left: 0;
+  /* bottom: 0; */
+  top: 0;
 }
 
 .jobs-profile-box {
